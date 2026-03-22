@@ -1,0 +1,389 @@
+<mxfile host="app.diagrams.net" version="21.0.0" type="device">
+  <diagram name="S - System関連図" id="page_s">
+    <mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="s_title" value="S - System関連図" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=18;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="20" width="300" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- System boundary -->
+        <mxCell id="s_sys_box" value="展覧会ログアプリ（on Railway）" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;strokeColor=#6c8ebf;fillColor=#dae8fc;fontSize=13;fontStyle=1;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="200" y="90" width="460" height="310" as="geometry" />
+        </mxCell>
+
+        <!-- Internal components -->
+        <mxCell id="s_nestjs" value="NestJS API" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="240" y="160" width="160" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="s_pg" value="PostgreSQL&#xa;(Prisma ORM)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="460" y="160" width="160" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="s_rabbitmq" value="RabbitMQ" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="240" y="290" width="160" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="s_worker" value="Worker&#xa;(外部API連携)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="460" y="290" width="160" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Internal edges -->
+        <mxCell id="s_ie1" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="s_nestjs" target="s_pg" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="s_ie2" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="s_nestjs" target="s_rabbitmq" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="s_ie3" value="メッセージ" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="s_rabbitmq" target="s_worker" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Actors -->
+        <mxCell id="s_user" value="一般ユーザー" style="shape=umlActor;whiteSpace=wrap;html=1;verticalLabelPosition=bottom;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="60" y="160" width="44" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="s_admin" value="管理者" style="shape=umlActor;whiteSpace=wrap;html=1;verticalLabelPosition=bottom;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="60" y="220" width="44" height="64" as="geometry" />
+        </mxCell>
+
+        <!-- External systems -->
+        <mxCell id="s_wiki" value="Wikipedia API&#xa;（アーティスト情報補完）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="740" y="130" width="200" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="s_gmaps" value="Google Maps API&#xa;（会場住所・座標補完）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="740" y="235" width="200" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="s_wikimedia" value="Wikimedia Commons API&#xa;（関連画像取得）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="740" y="340" width="200" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- Note: NestJS is the only user-facing interface -->
+        <mxCell id="s_note_interface" value="外部からのアクセスは&#xa;NestJS API のみ経由&#xa;（RabbitMQ は内部専用）" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;size=15;fillColor=#d5e8d4;strokeColor=#82b366;align=left;spacingLeft=6;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="30" y="370" width="170" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- Actors -> system -->
+        <mxCell id="s_e_user" value="HTTPS / REST" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="s_user" target="s_nestjs" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="s_e_admin" value="HTTPS / REST" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="s_admin" target="s_nestjs" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Worker -> external APIs (async) -->
+        <mxCell id="s_e_wiki" value="非同期" style="edgeStyle=orthogonalEdgeStyle;dashed=1;endArrow=open;endFill=0;" edge="1" source="s_worker" target="s_wiki" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="s_e_gmaps" value="非同期" style="edgeStyle=orthogonalEdgeStyle;dashed=1;endArrow=open;endFill=0;" edge="1" source="s_worker" target="s_gmaps" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="s_e_wikimedia" value="非同期" style="edgeStyle=orthogonalEdgeStyle;dashed=1;endArrow=open;endFill=0;" edge="1" source="s_worker" target="s_wikimedia" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <diagram name="U - Usecase図" id="page_u">
+    <mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="u_title" value="U - Usecase図" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=18;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="15" width="300" height="35" as="geometry" />
+        </mxCell>
+
+        <!-- System boundary -->
+        <mxCell id="u_boundary" value="展覧会ログアプリ" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fontSize=13;fillColor=#f5f5f5;strokeColor=#666666;dashed=1;strokeWidth=2;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="140" y="60" width="750" height="680" as="geometry" />
+        </mxCell>
+
+        <!-- Actors -->
+        <mxCell id="u_user" value="一般ユーザー" style="shape=umlActor;whiteSpace=wrap;html=1;verticalLabelPosition=bottom;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="30" y="310" width="50" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="u_admin" value="管理者" style="shape=umlActor;whiteSpace=wrap;html=1;verticalLabelPosition=bottom;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="960" y="440" width="50" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- Use cases: 一般ユーザー -->
+        <mxCell id="u_uc1" value="会員登録・ログイン" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="200" y="110" width="220" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="u_uc2" value="展覧会・アーティスト・会場を登録する" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="200" y="200" width="220" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="u_uc3" value="展覧会を検索・閲覧する" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="200" y="305" width="220" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="u_uc4" value="訪問ログを記録する" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="200" y="400" width="220" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="u_uc5" value="ログ一覧を振り返る" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="200" y="495" width="220" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="u_uc6" value="アーティスト・会場情報を見る" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="200" y="590" width="220" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Use cases: 管理者のみ -->
+        <mxCell id="u_uc7" value="他者のコンテンツを編集・削除する&#xa;（モデレーション）" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="610" y="310" width="240" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="u_uc8" value="ユーザーをBANする" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="610" y="420" width="240" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="u_uc9" value="統計・集計を閲覧する" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="610" y="520" width="240" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Edges: 一般ユーザー -->
+        <mxCell id="u_e1" edge="1" source="u_user" target="u_uc1" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="u_e2" edge="1" source="u_user" target="u_uc2" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="u_e3" edge="1" source="u_user" target="u_uc3" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="u_e4" edge="1" source="u_user" target="u_uc4" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="u_e5" edge="1" source="u_user" target="u_uc5" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="u_e6" edge="1" source="u_user" target="u_uc6" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- Edges: 管理者 -->
+        <mxCell id="u_e7" edge="1" source="u_admin" target="u_uc7" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="u_e8" edge="1" source="u_admin" target="u_uc8" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="u_e9" edge="1" source="u_admin" target="u_uc9" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- 管理者 extends 一般ユーザー -->
+        <mxCell id="u_extend" value="&lt;&lt;extends&gt;&gt;" style="dashed=1;endArrow=open;endFill=0;" edge="1" source="u_admin" target="u_user" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Note: own content only -->
+        <mxCell id="u_note" value="自分が登録したコンテンツのみ&#xa;編集・削除可（createdBy チェック）" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;size=15;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;align=left;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="450" y="195" width="180" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="u_note_e" style="dashed=1;endArrow=open;endFill=0;" edge="1" source="u_note" target="u_uc2" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <diagram name="D - Domain model図" id="page_d">
+    <mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="d_title" value="D - Domain model図" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=18;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="15" width="400" height="35" as="geometry" />
+        </mxCell>
+
+        <!-- ===== Aggregate Boundaries ===== -->
+        <mxCell id="d_agg_user" value="User集約" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fillColor=none;strokeColor=#6c8ebf;dashed=1;strokeWidth=2;fontSize=11;fontStyle=2;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="30" y="65" width="270" height="215" as="geometry" />
+        </mxCell>
+        <mxCell id="d_agg_log" value="Log集約" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fillColor=none;strokeColor=#82b366;dashed=1;strokeWidth=2;fontSize=11;fontStyle=2;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="350" y="65" width="270" height="215" as="geometry" />
+        </mxCell>
+        <mxCell id="d_agg_exh" value="Exhibition集約" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fillColor=none;strokeColor=#d6b656;dashed=1;strokeWidth=2;fontSize=11;fontStyle=2;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="670" y="65" width="310" height="460" as="geometry" />
+        </mxCell>
+        <mxCell id="d_agg_venue" value="Venue集約" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fillColor=none;strokeColor=#b85450;dashed=1;strokeWidth=2;fontSize=11;fontStyle=2;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="65" width="280" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="d_agg_artist" value="Artist集約" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fillColor=none;strokeColor=#9673a6;dashed=1;strokeWidth=2;fontSize=11;fontStyle=2;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="30" y="370" width="280" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="d_agg_tag" value="Tag集約" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fillColor=none;strokeColor=#666666;dashed=1;strokeWidth=2;fontSize=11;fontStyle=2;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="370" width="240" height="145" as="geometry" />
+        </mxCell>
+
+        <!-- ===== UML Classes ===== -->
+
+        <!-- User -->
+        <mxCell id="d_user" value="User / ユーザー" style="swimlane;fontStyle=1;align=center;startSize=26;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="50" y="90" width="230" height="175" as="geometry" />
+        </mxCell>
+        <mxCell id="d_user_a" value="id: UUID [PK]&#xa;email: string [UK]&#xa;passwordHash: string&#xa;role: USER | ADMIN&#xa;refreshToken: string?&#xa;createdAt: DateTime" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;overflow=hidden;" vertex="1" parent="d_user">
+          <mxGeometry x="0" y="26" width="230" height="149" as="geometry" />
+        </mxCell>
+
+        <!-- Log -->
+        <mxCell id="d_log" value="Log / 訪問ログ" style="swimlane;fontStyle=1;align=center;startSize=26;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="370" y="90" width="230" height="185" as="geometry" />
+        </mxCell>
+        <mxCell id="d_log_a" value="id: UUID [PK]&#xa;userId: UUID [FK]&#xa;exhibitionId: UUID [FK]&#xa;visitedAt: DateTime&#xa;memo: string?&#xa;rating: int? (1-5)&#xa;createdAt: DateTime" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;overflow=hidden;" vertex="1" parent="d_log">
+          <mxGeometry x="0" y="26" width="230" height="159" as="geometry" />
+        </mxCell>
+
+        <!-- Exhibition -->
+        <mxCell id="d_exh" value="Exhibition / 展覧会" style="swimlane;fontStyle=1;align=center;startSize=26;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="690" y="90" width="260" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="d_exh_a" value="id: UUID [PK]&#xa;title: string&#xa;description: string?&#xa;startDate: Date&#xa;endDate: Date&#xa;imageUrl: string?&#xa;venueId: UUID [FK]&#xa;createdBy: UUID [FK]&#xa;createdAt: DateTime" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;overflow=hidden;" vertex="1" parent="d_exh">
+          <mxGeometry x="0" y="26" width="260" height="184" as="geometry" />
+        </mxCell>
+
+        <!-- Venue -->
+        <mxCell id="d_venue" value="Venue / 会場" style="swimlane;fontStyle=1;align=center;startSize=26;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="90" width="240" height="205" as="geometry" />
+        </mxCell>
+        <mxCell id="d_venue_a" value="id: UUID [PK]&#xa;name: string&#xa;address: string?&#xa;latitude: Float?&#xa;longitude: Float?&#xa;googleMapsUrl: string?&#xa;websiteUrl: string?&#xa;createdBy: UUID [FK]" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;overflow=hidden;" vertex="1" parent="d_venue">
+          <mxGeometry x="0" y="26" width="240" height="179" as="geometry" />
+        </mxCell>
+
+        <!-- Artist -->
+        <mxCell id="d_artist" value="Artist / アーティスト" style="swimlane;fontStyle=1;align=center;startSize=26;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="50" y="395" width="240" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="d_artist_a" value="id: UUID [PK]&#xa;name: string&#xa;nameEn: string?&#xa;bio: string?&#xa;wikipediaUrl: string?&#xa;imageUrl: string?&#xa;createdBy: UUID [FK]" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;overflow=hidden;" vertex="1" parent="d_artist">
+          <mxGeometry x="0" y="26" width="240" height="144" as="geometry" />
+        </mxCell>
+
+        <!-- Tag -->
+        <mxCell id="d_tag" value="Tag / タグ" style="swimlane;fontStyle=1;align=center;startSize=26;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="395" width="200" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="d_tag_a" value="id: UUID [PK]&#xa;name: string [UK]&#xa;slug: string [UK]" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;overflow=hidden;" vertex="1" parent="d_tag">
+          <mxGeometry x="0" y="26" width="200" height="79" as="geometry" />
+        </mxCell>
+
+        <!-- ExhibitionArtist -->
+        <mxCell id="d_exh_art" value="ExhibitionArtist&#xa;展覧会-作家 中間テーブル" style="swimlane;fontStyle=1;align=center;startSize=26;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="690" y="355" width="260" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="d_exh_art_a" value="exhibitionId: UUID [FK]&#xa;artistId: UUID [FK]" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;overflow=hidden;" vertex="1" parent="d_exh_art">
+          <mxGeometry x="0" y="26" width="260" height="54" as="geometry" />
+        </mxCell>
+
+        <!-- ExhibitionTag -->
+        <mxCell id="d_exh_tag" value="ExhibitionTag&#xa;展覧会-タグ 中間テーブル" style="swimlane;fontStyle=1;align=center;startSize=26;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="690" y="460" width="260" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="d_exh_tag_a" value="exhibitionId: UUID [FK]&#xa;tagId: UUID [FK]" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;overflow=hidden;" vertex="1" parent="d_exh_tag">
+          <mxGeometry x="0" y="26" width="260" height="54" as="geometry" />
+        </mxCell>
+
+        <!-- ===== Relations ===== -->
+        <mxCell id="d_r1" value="記録する" style="endArrow=ERmany;startArrow=ERmandOne;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="d_user" target="d_log" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d_r2" value="ログ対象" style="endArrow=ERmany;startArrow=ERmandOne;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="d_exh" target="d_log" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d_r3" value="開催" style="endArrow=ERmany;startArrow=ERmandOne;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="d_venue" target="d_exh" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d_r4" style="endArrow=ERmany;startArrow=ERmandOne;html=1;" edge="1" source="d_exh" target="d_exh_art" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d_r5" value="出展" style="endArrow=ERmandOne;startArrow=ERmany;html=1;" edge="1" source="d_exh_art" target="d_artist" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d_r6" style="endArrow=ERmany;startArrow=ERmandOne;html=1;" edge="1" source="d_exh" target="d_exh_tag" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d_r7" value="分類" style="endArrow=ERmandOne;startArrow=ERmany;html=1;" edge="1" source="d_exh_tag" target="d_tag" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ===== Domain Rules Notes ===== -->
+        <mxCell id="d_note_log" value="[ルール] rating は 1〜5 の整数のみ&#xa;[ルール] 同一ユーザーが同一展覧会を複数回記録可&#xa;[制約] visitedAt は会期中が望ましい（ソフト制約）" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;size=15;fillColor=#fff2cc;strokeColor=#d6b656;align=left;spacingLeft=8;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="350" y="305" width="270" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="d_note_exh" value="[ルール] startDate ≤ endDate&#xa;[制約] createdBy → 登録者のみ編集・削除可&#xa;（ADMIN は他者分も可）" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;size=15;fillColor=#fff2cc;strokeColor=#d6b656;align=left;spacingLeft=8;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="690" y="560" width="260" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Auto-fill notes -->
+        <mxCell id="d_autofill_artist" value="↑ Wikipedia API で bio / imageUrl 自動補完" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=10;fontStyle=2;fontColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="50" y="572" width="220" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="d_autofill_venue" value="↑ Google Maps API で address / lat / lng 自動補完" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=10;fontStyle=2;fontColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="302" width="230" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Legend -->
+        <mxCell id="d_legend" value="凡例:  [PK]=主キー  [FK]=外部キー  [UK]=ユニーク制約  ?=nullable  破線ボックス=集約境界" style="text;html=1;strokeColor=#cccccc;fillColor=#f5f5f5;align=left;verticalAlign=middle;spacingLeft=8;whiteSpace=wrap;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="30" y="650" width="560" height="30" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <diagram name="O - Object図" id="page_o">
+    <mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="o_title" value="O - Object図" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=18;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="10" width="300" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="o_sub" value="シナリオ：田中花子がピカソ展（国立西洋美術館）を訪問してログを記録した" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=12;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="30" y="42" width="640" height="25" as="geometry" />
+        </mxCell>
+
+        <!-- tanaka:User -->
+        <mxCell id="o_user" value="tanaka : User" style="swimlane;fontStyle=3;align=center;startSize=26;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="30" y="90" width="240" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="o_user_v" value="id = &quot;u-001&quot;&#xa;email = &quot;hanako@example.com&quot;&#xa;role = USER&#xa;createdAt = 2026-01-15" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;overflow=hidden;" vertex="1" parent="o_user">
+          <mxGeometry x="0" y="26" width="240" height="84" as="geometry" />
+        </mxCell>
+
+        <!-- log1:Log -->
+        <mxCell id="o_log" value="log1 : Log" style="swimlane;fontStyle=3;align=center;startSize=26;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="330" y="90" width="250" height="135" as="geometry" />
+        </mxCell>
+        <mxCell id="o_log_v" value="id = &quot;l-001&quot;&#xa;userId = &quot;u-001&quot;&#xa;exhibitionId = &quot;e-001&quot;&#xa;visitedAt = 2026-03-20&#xa;rating = 5&#xa;memo = &quot;青の時代が圧巻だった&quot;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;overflow=hidden;" vertex="1" parent="o_log">
+          <mxGeometry x="0" y="26" width="250" height="109" as="geometry" />
+        </mxCell>
+
+        <!-- picasso_ten:Exhibition -->
+        <mxCell id="o_exh" value="picasso_ten : Exhibition" style="swimlane;fontStyle=3;align=center;startSize=26;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="640" y="80" width="280" height="155" as="geometry" />
+        </mxCell>
+        <mxCell id="o_exh_v" value="id = &quot;e-001&quot;&#xa;title = &quot;ピカソ - 青の時代展&quot;&#xa;startDate = 2026-03-01&#xa;endDate = 2026-05-31&#xa;venueId = &quot;v-001&quot;&#xa;createdBy = &quot;u-001&quot;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;overflow=hidden;" vertex="1" parent="o_exh">
+          <mxGeometry x="0" y="26" width="280" height="129" as="geometry" />
+        </mxCell>
+
+        <!-- nmwa:Venue -->
+        <mxCell id="o_venue" value="nmwa : Venue" style="swimlane;fontStyle=3;align=center;startSize=26;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="640" y="300" width="280" height="155" as="geometry" />
+        </mxCell>
+        <mxCell id="o_venue_v" value="id = &quot;v-001&quot;&#xa;name = &quot;国立西洋美術館&quot;&#xa;address = &quot;東京都台東区上野公園7-7&quot;&#xa;latitude = 35.7153   ← Google Maps補完&#xa;longitude = 139.7765 ← Google Maps補完" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;overflow=hidden;" vertex="1" parent="o_venue">
+          <mxGeometry x="0" y="26" width="280" height="129" as="geometry" />
+        </mxCell>
+
+        <!-- picasso:Artist -->
+        <mxCell id="o_artist" value="picasso : Artist" style="swimlane;fontStyle=3;align=center;startSize=26;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="30" y="280" width="280" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="o_artist_v" value="id = &quot;a-001&quot;&#xa;name = &quot;パブロ・ピカソ&quot;&#xa;nameEn = &quot;Pablo Picasso&quot;&#xa;bio = &quot;スペイン出身の画家...&quot; ← Wikipedia補完&#xa;wikipediaUrl = &quot;https://ja.wiki...&quot;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;overflow=hidden;" vertex="1" parent="o_artist">
+          <mxGeometry x="0" y="26" width="280" height="114" as="geometry" />
+        </mxCell>
+
+        <!-- modern_art:Tag -->
+        <mxCell id="o_tag" value="modern_art : Tag" style="swimlane;fontStyle=3;align=center;startSize=26;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="330" y="300" width="240" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="o_tag_v" value="id = &quot;t-001&quot;&#xa;name = &quot;近代美術&quot;&#xa;slug = &quot;modern-art&quot;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;overflow=hidden;" vertex="1" parent="o_tag">
+          <mxGeometry x="0" y="26" width="240" height="64" as="geometry" />
+        </mxCell>
+
+        <!-- Relations -->
+        <mxCell id="o_e1" value="記録する" style="endArrow=open;endFill=0;" edge="1" source="o_user" target="o_log" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="o_e2" value="ログ対象" style="endArrow=open;endFill=0;" edge="1" source="o_log" target="o_exh" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="o_e3" value="開催" style="endArrow=open;endFill=0;" edge="1" source="o_exh" target="o_venue" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="o_e4" value="出展" style="endArrow=open;endFill=0;" edge="1" source="o_exh" target="o_artist" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="o_e5" value="分類" style="endArrow=open;endFill=0;" edge="1" source="o_exh" target="o_tag" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- Async enrichment note -->
+        <mxCell id="o_note" value="【自動補完フロー（非同期）】&#xa;① Artist / Venue 登録 → RabbitMQ にキュー投入&#xa;② Worker が Wikipedia / Google Maps API を叩く&#xa;③ bio, address, lat/lng 等を DB に書き込む" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;size=15;fillColor=#fff2cc;strokeColor=#d6b656;align=left;spacingLeft=8;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="640" y="490" width="330" height="90" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
